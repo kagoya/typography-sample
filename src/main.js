@@ -14,6 +14,7 @@ let gentle = typeof saved.gentle === 'boolean' ? saved.gentle : matchMedia('(pre
 let source = 'demo', running = false, engaged = false, time = 0, anchorTime = 0, anchorClock = performance.now();
 let player = null, playerReady = false, youtubeStarted = false, fileURL = null, currentCue = -1, pendingPlay = false;
 let animations = [], pointer = { x: 0, y: 0 };
+let editorIndex = -1;
 const audio = $('local-audio');
 const world = createWorld($('world'), $('stage'));
 const chapters = ['PROLOGUE — 光のなかへ', 'DAWN — はじまりの朝', 'MEMORY — 歩いてきた証', 'LIFE — 抱えてきたもの', 'HOPE — 小さな祈り'];
@@ -30,6 +31,7 @@ function openSettings(open = true) {
   if (open) $('settings').scrollIntoView({ behavior: gentle ? 'instant' : 'smooth', block: 'start' });
 }
 function buildLyrics() {
+  $('stage').dataset.gentle = String(gentle);
   animations.forEach(({ timeline }) => timeline.revert());
   animations = []; $('lyric-space').replaceChildren();
   cues.forEach((cue, i) => {
@@ -42,7 +44,11 @@ function buildLyrics() {
 }
 
 function renderFrame(now) {
-  if (running) {
+  if (editorIndex >= 0) {
+    const timeline = animations[editorIndex].timeline;
+    const seconds = (cues[editorIndex + 1]?.time ?? END) - cues[editorIndex].time;
+    time = cues[editorIndex].time + Math.max(0, Math.min(1, timeline.currentTime / timeline.duration)) * seconds;
+  } else if (running) {
     if (source === 'demo') time = anchorTime + (now - anchorClock) / 1000;
     else if (source === 'local') time = audio.currentTime - offset;
     else if (playerReady) time = player.getCurrentTime() - offset;
@@ -51,7 +57,7 @@ function renderFrame(now) {
     time = Math.min(END, player.getCurrentTime() - offset);
   }
   const visibleTime = Math.max(0, Math.min(END, time));
-  const idx = engaged && time >= 0 && time < END ? cueAt(time, cues) : -1;
+  const idx = editorIndex >= 0 ? editorIndex : engaged && time >= 0 && time < END ? cueAt(time, cues) : -1;
   if (idx !== currentCue) {
     animations.forEach(({ line }, i) => { line.style.opacity = i === idx ? 1 : 0; });
     currentCue = idx;
@@ -62,7 +68,10 @@ function renderFrame(now) {
     $('live-lyric').textContent = idx < 0 ? '' : cues[idx].text;
     document.querySelectorAll('.cue-row').forEach((row, i) => row.classList.toggle('current', i === idx));
   }
-  if (idx >= 0) animations[idx].timeline.seek((time - cues[idx].time) * 1000, true);
+  if (idx >= 0 && editorIndex < 0) {
+    const seconds = (cues[idx + 1]?.time ?? END) - cues[idx].time;
+    animations[idx].timeline.seek((time - cues[idx].time) / seconds * animations[idx].timeline.duration, true);
+  }
   $('title-card').style.opacity = idx < 0 ? '1' : '0';
   $('opening').style.opacity = engaged ? '0' : '1';
   $('opening').style.pointerEvents = engaged ? 'none' : 'auto';
@@ -93,6 +102,7 @@ function pause() {
   setRunning(false);
 }
 async function play() {
+  leaveEditor();
   if (time >= END) seek(0);
   if (source === 'demo') { setRunning(true); status('無音プレビューを再生中。音源は「音源と同期設定」から選べます。'); }
   else if (source === 'local') {
@@ -106,10 +116,25 @@ async function play() {
   } else { status('公式動画を読み込み中です。読み込み後に動画内の再生ボタンを押してください。'); openSettings(); }
 }
 function seek(value) {
+  leaveEditor();
   time = Math.max(0, Math.min(END, Number(value)));
   engaged = true; anchorTime = time; anchorClock = performance.now();
   if (source === 'youtube' && playerReady) { youtubeStarted = true; player.seekTo(time + offset, true); }
   else if (source === 'local' && audio.readyState) audio.currentTime = Math.min(time + offset, audio.duration || Infinity);
+}
+function leaveEditor() {
+  if (editorIndex >= 0) animations[editorIndex].timeline.pause();
+  editorIndex = -1;
+  document.body.dataset.editorActive = 'false';
+}
+function editScene(index) {
+  pause(); leaveEditor();
+  editorIndex = index; engaged = true;
+  document.body.dataset.editorActive = 'true';
+  const timeline = animations[index].timeline;
+  timeline.pause().seek(timeline.duration * .35, true);
+  status('編集モード：下のエディターで再生・シーク・調整し、SAVEでソースへ保存できます。');
+  return timeline.id;
 }
 function initYouTube() {
   if (player) return;
@@ -231,9 +256,15 @@ document.addEventListener('fullscreenchange', () => { $('fullscreen').setAttribu
 $('stage').addEventListener('pointermove', event => { const r = $('stage').getBoundingClientRect(); pointer.x = (event.clientX - r.left) / r.width - .5; pointer.y = -((event.clientY - r.top) / r.height - .5); });
 $('stage').addEventListener('pointerleave', () => { pointer = { x: 0, y: 0 }; });
 document.addEventListener('keydown', event => {
+  if (editorIndex >= 0) return;
   if (['INPUT', 'TEXTAREA', 'BUTTON', 'SELECT', 'SUMMARY', 'A'].includes(event.target.tagName) || event.target.isContentEditable) return;
   if (event.code === 'Space') { event.preventDefault(); running ? pause() : play(); }
   if (event.code === 'ArrowRight') { event.preventDefault(); seek(time + 5); }
   if (event.code === 'ArrowLeft') { event.preventDefault(); seek(time - 5); }
 });
 buildLyrics(); buildEditor(); requestAnimationFrame(renderFrame);
+if (import.meta.env.DEV) {
+  import('./dev-editor.js').then(({ initDevEditor }) => {
+    initDevEditor({ getCues: () => cues, editScene, leaveEditor });
+  }).catch(() => status('編集パネルを読み込めませんでした。開発サーバーを再起動してください。'));
+}

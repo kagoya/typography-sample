@@ -1,0 +1,22 @@
+import { buildScene as scene0 } from './meet.js';
+import { buildScene as scene1 } from './birth.js';
+import { buildScene as scene2 } from './deliver.js';
+import { buildScene as scene3 } from './alone.js';
+import { buildScene as scene4 } from './remain.js';
+import { buildScene as scene5 } from './dawn.js';
+import { buildScene as scene6 } from './treasure.js';
+import { buildScene as scene7 } from './near.js';
+import { buildScene as scene8 } from './float.js';
+import { buildScene as scene9 } from './footsteps.js';
+import { buildScene as scene10 } from './heal.js';
+import { buildScene as scene11 } from './march.js';
+import { buildScene as scene12 } from './follow.js';
+import { buildScene as scene13 } from './swim.js';
+import { buildScene as scene14 } from './protect.js';
+import { buildScene as scene15 } from './embrace.js';
+import { buildScene as scene16 } from './endure.js';
+import { buildScene as scene17 } from './hope.js';
+import { buildScene as scene18 } from './trust.js';
+import { buildScene as scene19 } from './reach.js';
+
+export const SCENES = [scene0, scene1, scene2, scene3, scene4, scene5, scene6, scene7, scene8, scene9, scene10, scene11, scene12, scene13, scene14, scene15, scene16, scene17, scene18, scene19];

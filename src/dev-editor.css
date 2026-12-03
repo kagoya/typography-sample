@@ -1,0 +1,8 @@
+.dev-editor-bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 18px;padding:18px 20px;border:1px solid #c4d5c7;background:#edf4ed;font:13px 'Noto Serif JP',serif;color:#456053}
+body[data-editor-active="true"] .masthead,body[data-editor-active="true"] .work-heading,body[data-editor-active="true"] footer,body[data-editor-active="true"] .underwork{display:none}
+body[data-editor-active="true"] .app{padding:12px 18px}
+body[data-editor-active="true"] .dev-editor-bar{padding:10px 12px;gap:8px;margin-bottom:10px}
+body[data-editor-active="true"] .dev-editor-bar p{font-size:10px}
+.dev-editor-bar label{font-size:13px}.dev-editor-bar select{max-width:min(100%,390px);min-width:180px;padding:10px 32px 10px 10px;border:1px solid #bacdbf;color:#3d5d4d;background-color:#fff;font:13px 'Noto Serif JP',serif;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23667e72'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.dev-editor-bar button{border:1px solid #8ba994;padding:10px 14px;color:#42634f;background:#fff;font:13px 'Noto Serif JP',serif;cursor:pointer}.dev-editor-bar p{width:100%;margin:0;font-size:11px;line-height:1.9;color:#748676}
+@media(max-width:760px){.dev-editor-bar{padding:12px}.dev-editor-bar select{width:100%;max-width:none}}
