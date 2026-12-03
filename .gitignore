@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+.DS_Store
+*.zip
+.env*
+dist/
+.openai/
+*.tar.gz

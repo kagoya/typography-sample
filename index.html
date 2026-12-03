@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f3" />
+    <meta name="description" content="Soranji — 白い光と余韻で綴る、日本語キネティックタイポグラフィー。" />
+    <title>Soranji — 白の余韻</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <section id="access-gate" class="access-gate" aria-labelledby="access-title">
+      <form id="access-form" class="access-card">
+        <span class="access-eyebrow">SORANJI — 白の余韻</span>
+        <h1 id="access-title">光の、その先へ。</h1>
+        <p>パスワードを入力して、作品をご覧ください。</p>
+        <label for="access-password">パスワード</label>
+        <div class="access-input"><input type="password" id="access-password" name="password" autocomplete="current-password" required aria-describedby="access-error" /><button type="submit" id="access-submit">作品を開く</button></div>
+        <p id="access-error" class="access-error" role="alert"></p>
+      </form>
+    </section>
+    <noscript><p class="access-noscript">この作品を開くには、JavaScriptを有効にしてください。</p></noscript>
+    <div class="app" id="artwork-app" hidden>
+      <header class="masthead">
+        <a class="wordmark" href="./" aria-label="Soranji ホーム">soranji<span class="wordmark-dot">.</span></a>
+        <div class="masthead-note">光に、言葉をほどく。</div>
+        <button class="text-button" id="access-lock">ロックする</button>
+        <button class="text-button" id="settings-open" aria-expanded="false" aria-controls="settings">音源と同期設定 <span aria-hidden="true">＋</span></button>
+      </header>
+      <main>
+        <div class="work-heading"><div><span class="eyebrow">MRS. GREEN APPLE</span><h1>Soranji <span>白の余韻</span></h1></div><p>言葉が生まれ、光に還る。<br />A study in light &amp; typography</p></div>
+        <section class="presentation" id="presentation" aria-label="16対9のタイポグラフィー作品">
+          <div class="stage" id="stage">
+            <canvas id="world" aria-hidden="true"></canvas>
+            <div class="atmosphere" aria-hidden="true"></div>
+            <div class="stage-top"><span>SORANJI</span><span>LYRICAL COMPOSITION</span></div>
+            <div class="side-note" id="chapter">PROLOGUE — 光のなかへ</div>
+            <div id="title-card"><span class="title-jp">白 の 余 韻</span><span class="title-en">Soranji</span><span class="title-credit">Mrs. GREEN APPLE</span></div>
+            <div id="lyric-space" aria-hidden="true"></div>
+            <div class="opening" id="opening"><button id="begin" aria-label="無音プレビューを再生"><span class="play-triangle" aria-hidden="true"></span></button><span>プレビューを再生 <small>音声なし</small></span></div>
+            <div class="stage-bottom"><span id="scene-label">言葉を、待つ。</span><span class="stage-format">16:9 &nbsp; / &nbsp; KINETIC TYPOGRAPHY</span></div>
+            <p id="live-lyric" class="sr-only" aria-live="polite"></p>
+          </div>
+          <div class="transport">
+            <button class="icon-button" id="play" aria-label="再生"><span id="play-icon">▶</span></button>
+            <button class="icon-button restart" id="restart" aria-label="最初から再生">↺</button>
+            <span id="clock" class="time">0:00</span>
+            <input type="range" id="scrub" min="0" max="116" step="0.01" value="0" aria-label="再生位置" />
+            <span id="duration" class="time">1:56</span>
+            <span class="source-badge" id="source-badge">無音プレビュー</span>
+            <button class="icon-button" id="fullscreen" aria-label="作品を全画面表示">⛶</button>
+          </div>
+        </section>
+        <div class="underwork"><p><span class="soft-dot"></span><span id="status" role="status">再生して、言葉の余韻へ。</span></p><span>anime.js × Three.js</span></div>
+        <section class="settings" id="settings" hidden aria-label="音源と同期設定">
+          <div class="settings-heading"><div><span class="eyebrow">SOUND &amp; TIMING</span><h2>音と、言葉を合わせる。</h2></div><button class="text-button" id="settings-close">閉じる ×</button></div>
+          <div class="source-options" role="group" aria-label="再生音源"><button class="source-option active" data-source="demo" aria-pressed="true">無音プレビュー</button><button class="source-option" data-source="youtube" aria-pressed="false">公式YouTube音源</button><label class="source-option file-option">手元の音源を使う<input type="file" id="audio-file" accept="audio/*" /></label></div>
+          <div class="source-grid"><div>
+            <p class="settings-copy">公式音源を選ぶと、動画の再生・一時停止・シークに文字が追従します。埋め込みが利用できない場合は、手元の音源でも再生できます。</p>
+            <div id="youtube-wrap" hidden><label class="video-label" for="video-choice">公式動画を選択</label><select id="video-choice"><option value="44cICMd3jW4">公式ミュージックビデオ</option><option value="GNQyYTdJ4l8">公式リリックビデオ</option></select><div id="youtube-player"></div><a id="video-link" href="https://www.youtube.com/watch?v=44cICMd3jW4" target="_blank" rel="noreferrer">公式動画をYouTubeで開く</a></div>
+            <audio id="local-audio" controls hidden></audio>
+            <p id="audio-name" class="file-name"></p>
+          </div><div class="timing-panel"><label for="offset">音源で歌詞が始まる位置 <span>秒</span></label><div class="number-field"><input type="number" id="offset" value="0" min="0" max="600" step="0.1" /><button class="text-button" id="mark-start">現在位置を使う</button></div><p class="settings-copy">歌詞の時刻は仮設定です。冒頭位置と各行の時刻を調整できます。設定はこのブラウザーに保存されます。</p><label class="motion-option"><input type="checkbox" id="gentle" />動きを控えめにする</label><button class="text-button" id="export-timing">同期設定を保存</button><button class="text-button" id="reset-timing">時刻を初期値に戻す</button></div></div>
+          <details class="lyrics-editor"><summary>歌詞と表示タイミングを調整</summary><p class="settings-copy">各時刻は歌詞の冒頭からの秒数です。「ここで表示」で現在の再生位置を記録します。</p><div id="cue-list"></div><p id="timing-message" role="status"></p></details>
+        </section>
+        <footer><span>SORANJI — 白の余韻</span><p>楽曲・歌詞：Mrs. GREEN APPLE / 大森元貴<br />Typography study · ユーザー提供の歌詞を使用</p><a href="https://mrsgreenapple.com/news/detail/836" target="_blank" rel="noreferrer">公式作品について</a></footer>
+      </main>
+    </div>
+    <script type="module" src="/src/access.js"></script>
+  </body>
+</html>

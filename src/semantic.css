@@ -1,0 +1,19 @@
+/* Luminous character cores remain readable against the white atmosphere. */
+.stage{--bloom:.55;--light-rgb:146,224,208}
+.lyric-line{color:#476b61;text-shadow:0 0 2px #fff,0 0 7px #fff,0 0 15px #d6fff2,0 0 29px #9cddca,0 0 54px #b6e7da;transform-style:preserve-3d}
+.lyric-line .glyph{position:relative;line-height:1.65}
+.lyric-line .glyph:after{content:attr(data-char);position:absolute;left:0;top:0;pointer-events:none;color:#c7fff0;filter:blur(7px);opacity:calc(.55 + var(--bloom)*.45);text-shadow:0 0 18px #9ee7d0,0 0 40px #8ccdbb;z-index:-1}
+.lyric-line .keyword{color:#507867;text-shadow:0 0 2px #fff,0 0 6px #fff,0 0 13px #f2ffe0,0 0 24px #c8e7a2,0 0 42px #b5de9c,0 0 65px #d7f0b8}
+.lyric-line .keyword:after{color:#eeffd7;filter:blur(9px);text-shadow:0 0 24px #d2eba6,0 0 48px #e2f7c3}
+.lyric-line.final{color:#456f60;text-shadow:0 0 2px #fff,0 0 9px #fff,0 0 21px #c7ffe9,0 0 40px #b1ebcb,0 0 70px #d2f3ce}
+.split-glyph .glyph-face{display:inline-block}
+.split-glyph .upper{clip-path:polygon(0 0,100% 0,100% 44%,64% 50%,32% 44%,0 53%)}
+.split-glyph .lower{position:absolute;left:0;top:0;clip-path:polygon(0 53%,32% 44%,64% 50%,100% 44%,100% 100%,0 100%)}
+.semantic-hope .keyword{font-weight:500}
+.semantic-alone{letter-spacing:.2em}
+.semantic-reach{font-size:clamp(26px,3.7vw,60px)}
+.atmosphere{background:radial-gradient(ellipse at 48% 40%,#ffffff25,transparent 60%);box-shadow:inset 0 0 90px #fcfff742}
+.atmosphere:after{opacity:.38}
+#world{opacity:1}
+.title-en{text-shadow:0 0 2px #fff,0 0 12px #fff,0 0 28px #dbffe8,0 0 62px #c3ead2}
+@media(max-width:760px){.semantic-reach{font-size:4.6vw}.lyric-line .glyph:after{filter:blur(4px)}.stage-bottom #scene-label{font-size:8px;letter-spacing:.09em}}
